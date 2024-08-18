@@ -1,0 +1,27 @@
+# Docker Compose file for Vapor
+#
+# Install Docker on your system to run and test
+# your Vapor app in a production-like environment.
+#
+# Note: This file is intended for testing and does not
+# implement best practices for a production deployment.
+#
+# Learn more: https://docs.docker.com/compose/reference/
+#
+#   docker buildx build --platform linux/amd64 -t instarobot/1.0-vpnbot-core-amd64 .
+#   docker image inspect instarobot/services:1.0-vpnbot-core-amd64
+#   docker push instarobot/services:1.0-vpnbot-core-amd64
+
+x-shared_environment: &shared_environment
+  LOG_LEVEL: ${LOG_LEVEL:-debug}
+  
+services:
+    vpnbot:
+      image: instarobot/services:1.0-vpnbot-core-amd64
+      container_name: vpnbot
+      restart: always
+      network_mode: host
+      command: ["serve", "--env", "production", "--hostname", "0.0.0.0", "--port", "8080"]
+      environment:
+          API_KEY_REQUESTS: vpnbot_rPHKly0DoS0pJbEWXCibiPXBkZ0sgVsQsvMav35zwkKSQOuUYBV7TiGghQVkgyao
+          XRAY_NODE_TOKEN: BSgFahXxzrL5yZcNo5wa4696QXAEfR2Ljf1MQKyq8V2KW6Fr4W6Xws98NvrQYeDp
