@@ -172,7 +172,11 @@ extension ApiController {
         let ws = "vless://\(response.id)@\(parameters.endpoint):\(response.connectionConfig.websocket.port)?type=ws&security=none&path=\(response.connectionConfig.websocket.path)#WS:\(response.id)"
         let reality = "vless://\(response.id)@\(parameters.endpoint):\(response.connectionConfig.tcpReality.port)?flow=\(response.connectionConfig.flowReality)&type=tcp&security=reality&fp=\(response.connectionConfig.tcpReality.reality.fingerprint)&sni=\(response.connectionConfig.tcpReality.reality.serverName)&pbk=\(response.connectionConfig.tcpReality.reality.publicKey)&sid=\(response.connectionConfig.tcpReality.reality.shortId)&spx=\(response.connectionConfig.tcpReality.reality.spiderX)#XTLS-Reality:\(response.id)"
         
-        let body = Body(tcp: tcp, ws: ws, reality: reality)
+        let body = Body(
+            tcp: tcp,
+            ws: ws,
+            reality: reality
+        )
         
         return try await body.encodeResponse(for: req)
     }
