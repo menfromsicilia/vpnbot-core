@@ -1,5 +1,4 @@
 import Vapor
-import Fluent
 
 struct ApiController {
     private let defaults = UserDefaults.standard
