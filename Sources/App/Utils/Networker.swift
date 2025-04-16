@@ -9,9 +9,7 @@ struct Networker: NetworkerOperations  {
     
     var application: Application
     
-    private var client: Client {
-        application.client
-    }
+    private var client: Client { application.client }
 
     init(application: Application) {
         self.application = application
