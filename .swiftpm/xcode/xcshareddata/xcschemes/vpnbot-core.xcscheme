@@ -66,7 +66,7 @@
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "API_KEY_REQUESTS"
-            value = "vpnbot_rPHKly0DoS0pJbEWXCibiPXBkZ0sgVsQsvMav35zwkKSQOuUYBV7TiGghQVkgyao"
+            value = "3f75f092-4019-4d98-8def-9d0af8fec75e"
             isEnabled = "YES">
          </EnvironmentVariable>
          <EnvironmentVariable
