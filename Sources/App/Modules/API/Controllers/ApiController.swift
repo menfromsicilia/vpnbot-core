@@ -44,27 +44,17 @@ extension ApiController {
             )
         }
         
-        var presentedEndpoints: [String] = []
-        if 
-            let data = defaults.data(forKey: serversKey), 
-            let servers = try? JSONDecoder().decode([ServerDTO].self, from: data)
-        {
-            presentedEndpoints = servers.map { $0.endpoint }
-        }
-        
         var prepared: [ServerDTO] = []
         for server in parameters.servers {
-            if !presentedEndpoints.contains(server.endpoint) {
-                let item = ServerDTO(
-                    id: UUID().uuidString,
-                    countryCode: server.countryCode,
-                    cityName: server.cityName,
-                    extName: server.extName, 
-                    endpoint: server.endpoint, 
-                    active: server.active
-                )
-                prepared.append(item)
-            }
+            let item = ServerDTO(
+                id: UUID().uuidString,
+                countryCode: server.countryCode,
+                cityName: server.cityName,
+                extName: server.extName,
+                endpoint: server.endpoint,
+                active: server.active
+            )
+            prepared.append(item)
         }
         let data = try JSONEncoder().encode(prepared)
         defaults.set(data, forKey: serversKey)
