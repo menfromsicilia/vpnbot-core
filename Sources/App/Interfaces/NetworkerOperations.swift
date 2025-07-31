@@ -1,13 +1,22 @@
 import Vapor
 
 enum InboundType: String {
-    case vless
+    case vless, vmess, shadowsocks, trojan
     
     var name: String {
         rawValue
     }
+    
+    init?(rawValue: String) {
+        switch rawValue {
+            case "vless": self = .vless
+            case "vmess": self = .vmess
+            case "shadowsocks": self = .shadowsocks
+            case "trojan": self = .trojan
+            default: self = .vless
+        }
+    }
 }
-
 protocol NetworkerOperations {
     var application: Application { get set }
     

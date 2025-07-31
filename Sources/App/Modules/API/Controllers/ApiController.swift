@@ -47,7 +47,7 @@ extension ApiController {
         var prepared: [ServerDTO] = []
         for server in parameters.servers {
             let item = ServerDTO(
-                id: UUID().uuidString,
+                id: server.id ?? UUID().uuidString,
                 countryCode: server.countryCode,
                 cityName: server.cityName,
                 extName: server.extName,
@@ -157,15 +157,24 @@ extension ApiController {
             id: parameters.id
         )
         response.endpoint = parameters.endpoint
-        
+//        
         let tcp = "vless://\(response.id)@\(parameters.endpoint):\(response.connectionConfig.tcp.port)?type=tcp&security=none#TCP:\(response.id)"
-        let ws = "vless://\(response.id)@\(parameters.endpoint):\(response.connectionConfig.websocket.port)?type=ws&security=none&path=\(response.connectionConfig.websocket.path)#WS:\(response.id)"
-        let reality = "vless://\(response.id)@\(parameters.endpoint):\(response.connectionConfig.tcpReality.port)?flow=\(response.connectionConfig.flowReality)&type=tcp&security=reality&fp=\(response.connectionConfig.tcpReality.reality.fingerprint)&sni=\(response.connectionConfig.tcpReality.reality.serverName)&pbk=\(response.connectionConfig.tcpReality.reality.publicKey)&sid=\(response.connectionConfig.tcpReality.reality.shortId)&spx=\(response.connectionConfig.tcpReality.reality.spiderX)#XTLS-Reality:\(response.id)"
+//        let ws = "vless://\(response.id)@\(parameters.endpoint):\(response.connectionConfig.websocket.port)?type=ws&security=none&path=\(response.connectionConfig.websocket.path)#WS:\(response.id)"
+//        let reality = "vless://\(response.id)@\(parameters.endpoint):\(response.connectionConfig.tcpReality.port)?flow=\(response.connectionConfig.flowReality)&type=tcp&security=reality&fp=\(response.connectionConfig.tcpReality.reality.fingerprint)&sni=\(response.connectionConfig.tcpReality.reality.serverName)&pbk=\(response.connectionConfig.tcpReality.reality.publicKey)&sid=\(response.connectionConfig.tcpReality.reality.shortId)&spx=\(response.connectionConfig.tcpReality.reality.spiderX)#XTLS-Reality:\(response.id)"
+
+//        var response: TrojanResponse = try await networker.createUser(
+//            for: parameters.endpoint,
+//            inbound: .trojan,
+//            id: parameters.id
+//        )
+//        response.endpoint = parameters.endpoint
+        
+//        let trojan = "trojan://\(response.connectionConfig.password)@\(parameters.endpoint):\(response.connectionConfig.tcp.port)?type=raw&security=reality&fp=\(response.connectionConfig.tcp.reality.fingerprint)&sni=\(response.connectionConfig.tcp.reality.serverName)&pbk=\(response.connectionConfig.tcp.reality.publicKey)&sid=\(response.connectionConfig.tcp.reality.shortId)&spx=\(response.connectionConfig.tcp.reality.spiderX)#Config: \(response.id)"
         
         let body = Body(
             tcp: tcp,
-            ws: ws,
-            reality: reality
+            ws: tcp,
+            reality: tcp
         )
         
         return try await body.encodeResponse(for: req)
