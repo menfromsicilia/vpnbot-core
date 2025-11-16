@@ -12,6 +12,26 @@ struct ApiController {
     func health(req: Request) -> EventLoopFuture<HTTPStatus> {
         req.eventLoop.makeSucceededFuture(.ok)
     }
+
+    /// Debug эндпоинт для диагностики
+    /// - Parameter req: запрос
+    /// - Returns: JSON с информацией
+    func debug(req: Request) async throws -> Response {
+        struct DebugInfo: Content {
+            let hasApiKey: Bool
+            let apiKeyLength: Int
+            let timestamp: String
+        }
+
+        let storedKey = Environment.get("API_KEY_REQUESTS")
+        let info = DebugInfo(
+            hasApiKey: storedKey != nil,
+            apiKeyLength: storedKey?.count ?? 0,
+            timestamp: Date().description
+        )
+
+        return try await info.encodeResponse(for: req)
+    }
 }
 
 // MARK: - Servers

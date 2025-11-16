@@ -6,7 +6,9 @@ struct ApiRouter: RouteCollection {
         let route = routes.grouped("api")
         // Проверка работоспособности сервиса
         route.on(.GET, "health", use: controller.health)
-        
+        // Debug эндпоинт для диагностики
+        route.on(.GET, "debug", use: controller.debug)
+
         let secured = route.grouped(APIKeyCheck())
         
         // MARK: - Nodes
